@@ -1,0 +1,100 @@
+/* Same design as the original: peach background, Karla font,
+   dogs grouped into a 3-across row over a 4-across row (the triangle).
+   Fixed-pixel values swapped for fluid/relative ones so it no longer
+   breaks or distorts on different screen sizes. */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* was: "p" pinned near the top with padding-top, and ".dogs" pinned via
+   position:absolute;left:30%;top:25%, so everything sat high up on tall
+   screens. Making body itself a centered flex column vertically centers
+   the whole "Pick a dog!" + triangle group in the viewport instead. */
+body {
+  background-color: #FFECE2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+p {
+  font-family: 'Karla', sans-serif;
+  font-size: clamp(1.8rem, 6vw, 3.125rem); /* was fixed 50px */
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  margin: 0;
+}
+
+.dogs {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(20px, 4vh, 50px);
+  padding: clamp(20px, 5vh, 50px) 4vw;
+}
+
+.row1,
+.row2 {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 4vw;
+}
+
+.row1 {
+  max-width: min(90vw, 34rem); /* was fixed 500px */
+}
+
+.row2 {
+  max-width: min(95vw, 46rem); /* was fixed 700px, translateX(-8%) */
+  justify-content: space-around;
+}
+
+.row1 a,
+.row2 a {
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Icons: keep each dog's relative size, but let height scale
+   naturally with width instead of being forced into a square
+   (that squashing was distorting every non-square icon). */
+.basset, .golden, .border, .walter, .poodle, .pug, .shiba {
+  height: auto;
+}
+
+.golden, .border, .walter, .poodle, .pug {
+  width: clamp(60px, 11vw, 100px); /* was fixed 100px (both w & h) */
+}
+
+.basset {
+  width: clamp(72px, 13vw, 120px); /* was fixed 120px */
+}
+
+.shiba {
+  width: clamp(46px, 8vw, 75px); /* was fixed 75px */
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+p,
+.shiba, .poodle, .basset, .golden, .border, .walter, .pug {
+  animation-name: fade;
+  animation-duration: .5s;
+}

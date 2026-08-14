@@ -1,0 +1,199 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+/* --- the two-tone split backdrop (was two absolute panels with
+   fixed height:610px and a right:820px offset hack that only
+   lined up at one specific browser width) --- */
+.background2 {
+  background-color: #E5F5F6;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 35vw;
+  z-index: -3;
+}
+
+.background1 {
+  background-color: #FFECE2;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 65vw;
+  z-index: -1; /* front-most of the three backdrop layers, same as original */
+}
+
+@keyframes spin {
+  0%   {transform: translateX(-50%) scale(1);}
+  50%  {transform: translateX(-50%) scale(0.5);}
+  100% {transform: translateX(-50%) scale(1);}
+}
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.title {
+  animation-name: fade;
+  animation-duration: 1s;
+}
+
+.text {
+  animation-name: fade;
+  animation-duration: 1s;
+}
+
+.basset {
+  animation-name: fade;
+  animation-duration: 1s;
+}
+
+.move {
+  animation-name: spin;
+  animation-duration: 2s;
+}
+
+.home:hover {
+  cursor: pointer;
+}
+
+.home {
+  text-decoration: none;
+  color: black;
+}
+
+nav {
+  font-family: 'Karla', sans-serif;
+  font-size: 16px;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: clamp(12px, 4vw, 40px);
+  padding-top: 20px;
+}
+
+/* The photo used to be sized off its own aspect ratio and anchored by a
+   fixed pixel offset (e.g. "right: 450px"), which is why it looked clipped
+   and off-center on any screen that wasn't the exact width it was tuned
+   for. This version runs the photo the full width of the blue panel
+   (edge-to-edge, so it doesn't look like a small pasted-in image) and
+   lets its height fall out naturally from that width -- so the whole
+   photo, including the dog's head, is always visible instead of being
+   cropped by a fixed-height box or an off-center crop window. */
+.side {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 35vw;
+  height: auto;
+  transform: translateY(-50%);
+  opacity: 0.6;
+  z-index: -2;
+}
+
+/* Title, text, and the animated icon are all centered as a group within
+   the pink panel (which runs from 35vw to 100vw, so its midpoint is at
+   67.5vw). Using "left: 67.5vw" + "translateX(-50%)" centers each element
+   on that midpoint regardless of its own width -- no more guessing a
+   left-offset percentage per page. */
+.title {
+  font-family: 'Karla', sans-serif;
+  position: absolute;
+  left: 67.5vw;
+  transform: translateX(-50%);
+  text-align: center;
+  width: max-content;
+  max-width: 60vw;
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem); /* was fixed 40px */
+  top: 14vh;
+}
+
+.text {
+  position: absolute;
+  left: 35vw;
+  width: 65vw;
+  top: 32vh; /* was fixed top: 20% -- now a plain vh value so it's anchored
+    to the viewport instead of to an ambiguous containing-block height */
+}
+
+.text p {
+  margin: 0 auto;
+  max-width: min(88%, 500px); /* was a flat 500px that could run past the
+    right edge on medium screens; capping it as a % of the pink panel
+    keeps it centered and never lets it overflow */
+  text-align: left;
+  font-size: clamp(1rem, 1.6vw, 1.25rem); /* was fixed 20px */
+}
+
+/* Pushed down towards the bottom of the page instead of sitting right
+   under the text block, and centered on the same midpoint as the title
+   and text above. */
+.basset {
+  width: clamp(72px, 9vw, 120px); /* was fixed width: 120px, height: 100px */
+  height: auto;
+  position: absolute;
+  left: 67.5vw;
+  transform: translateX(-50%);
+  top: 72vh;
+  cursor: pointer;
+}
+
+/* --- On phones/small tablets the two-panel, percentage-pinned
+   composition has nowhere to go, so it collapses into a single
+   centered column instead of clipping or overlapping. --- */
+@media (max-width: 700px) {
+  .background1 { width: 100vw; }
+  .background2 { display: none; }
+
+  nav { padding-top: 14px; padding-right: 16px; }
+
+  .side {
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 16px 0;
+    transform: none;
+    top: auto;
+    left: auto;
+  }
+
+  .title {
+    position: static;
+    left: auto;
+    transform: none;
+    margin: 16px auto 0;
+  }
+
+  .text {
+    position: static;
+    left: auto;
+    width: auto;
+    top: auto;
+    margin: 12px auto 0;
+    padding: 0 6vw;
+  }
+
+  .text p {
+    max-width: 100%;
+  }
+
+  .basset {
+    position: static;
+    left: auto;
+    top: auto;
+    transform: none;
+    display: block;
+    margin: 16px auto 24px;
+  }
+
+  #speedy { left: 10px; top: 10px; }
+  #look { left: 10px; top: 60px; }
+}
